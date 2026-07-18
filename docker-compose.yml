@@ -1,0 +1,29 @@
+# Local dev only. On Railway you don't use this — Railway builds the Dockerfile
+# and provides Postgres as a separate plugin (set DATABASE_URL from its variables).
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: engo
+      POSTGRES_PASSWORD: engo
+      POSTGRES_DB: engo_advisor
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U engo"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  api:
+    build: .
+    env_file: .env
+    environment:
+      # override so the app talks to the compose Postgres (persistent memory)
+      DATABASE_URL: postgresql://engo:engo@postgres:5432/engo_advisor
+      PORT: "8080"
+    depends_on:
+      postgres: {condition: service_healthy}
+    ports: ["8080:8080"]
+
+volumes:
+  pgdata:

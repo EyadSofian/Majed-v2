@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>معهد انجوسوفت — التدريب الهندسي المعتمد</title>
+<style>
+  :root{
+    --blue:#0e57c2; --blue2:#1462e0; --blue3:#2a74f0; --navy:#07235c;
+    --ink:#0f1b33; --muted:#5b6b8c; --line:#e7eef8; --bg:#f4f7fd; --card:#fff;
+    --star:#f7a922; --sh:0 24px 60px rgba(11,34,80,.20); --sh-sm:0 6px 18px rgba(11,34,80,.07);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);font-family:"Segoe UI",Tahoma,system-ui,-apple-system,Arial,sans-serif;
+    line-height:1.6;-webkit-font-smoothing:antialiased}
+  a{text-decoration:none;color:inherit} img{display:block;max-width:100%}
+  .wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+
+  /* ---------- NAV ---------- */
+  .nav{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.9);backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--line)}
+  .nav .row{display:flex;align-items:center;gap:18px;height:66px}
+  .nav .logo{height:36px;width:auto}
+  .nav .brand{font-weight:900;color:var(--navy);font-size:18px}
+  .nav .menu{display:flex;gap:22px;margin-inline-start:14px}
+  .nav .menu a{font-size:14.5px;color:#3a4a6b;font-weight:600;transition:.15s}
+  .nav .menu a:hover{color:var(--blue)}
+  .nav .sp{margin-inline-start:auto}
+  .nav .login{font-size:14px;font-weight:700;color:var(--blue);border:1.5px solid var(--blue);
+    padding:8px 18px;border-radius:30px;transition:.15s}
+  .nav .login:hover{background:var(--blue);color:#fff}
+  @media(max-width:820px){.nav .menu{display:none}}
+
+  /* ---------- HERO ---------- */
+  .hero{position:relative;overflow:hidden;color:#fff;
+    background:radial-gradient(1100px 480px at 82% -10%,#2a74f0 0%,var(--blue) 42%,var(--navy) 100%)}
+  .hero .blob{position:absolute;border-radius:50%;filter:blur(60px);opacity:.4}
+  .hero .b1{width:340px;height:340px;background:#3f8bff;top:-80px;left:-60px}
+  .hero .row{position:relative;z-index:1;display:grid;grid-template-columns:1.1fr .9fr;gap:30px;
+    align-items:center;padding:56px 0 64px}
+  .hero h1{font-size:clamp(28px,4.4vw,46px);font-weight:900;line-height:1.2;letter-spacing:-.5px}
+  .hero h1 span{color:#ffcf6b}
+  .hero p{font-size:17px;color:#dbe8ff;margin:16px 0 26px;max-width:520px}
+  .hero .cta{display:flex;gap:12px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:15px;padding:13px 24px;
+    border-radius:30px;cursor:pointer;border:0;transition:.18s;font-family:inherit}
+  .btn-w{background:#fff;color:var(--blue)} .btn-w:hover{transform:translateY(-2px)}
+  .btn-g{background:linear-gradient(135deg,#ffb100,#ff9e1b);color:#3a2600;box-shadow:0 10px 24px rgba(255,158,27,.4)}
+  .btn-g:hover{transform:translateY(-2px)}
+  .hero .stats{display:flex;gap:26px;margin-top:30px}
+  .hero .stats b{font-size:26px;font-weight:900;display:block}
+  .hero .stats span{font-size:13px;color:#bcd3ff}
+  .hero-card{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);border-radius:20px;
+    padding:20px;backdrop-filter:blur(6px);display:flex;flex-direction:column;gap:12px}
+  .hero-card .mini{display:flex;align-items:center;gap:12px}
+  .hero-card .mini img{width:52px;height:52px;border-radius:50%;box-shadow:0 0 0 3px rgba(255,255,255,.35)}
+  .hero-card .mini b{font-size:16px} .hero-card .mini span{font-size:12.5px;color:#cfe0ff}
+  .hero-card .q{background:rgba(255,255,255,.14);border-radius:12px;padding:10px 13px;font-size:13.5px}
+  .hero-card .open{background:#fff;color:var(--blue);border:0;border-radius:12px;padding:11px;font-weight:800;
+    cursor:pointer;font-family:inherit;font-size:14px}
+  @media(max-width:820px){.hero .row{grid-template-columns:1fr}.hero-card{display:none}}
+
+  /* ---------- CATEGORIES ---------- */
+  .sec{padding:52px 0}
+  .sec h2{font-size:27px;font-weight:900;color:var(--navy);text-align:center}
+  .sec .sub{text-align:center;color:var(--muted);margin:8px 0 26px;font-size:15px}
+  .cats{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+  .cat{display:flex;align-items:center;gap:9px;background:#fff;border:1px solid var(--line);border-radius:30px;
+    padding:11px 20px;font-weight:700;font-size:14.5px;color:var(--ink);box-shadow:var(--sh-sm);transition:.16s;cursor:pointer}
+  .cat:hover{border-color:var(--blue);color:var(--blue);transform:translateY(-2px)}
+  .cat i{width:9px;height:9px;border-radius:50%;background:var(--blue)}
+
+  /* ---------- COURSE GRID ---------- */
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:20px}
+  .course{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;
+    box-shadow:var(--sh-sm);display:flex;flex-direction:column;transition:.2s}
+  .course:hover{transform:translateY(-6px);box-shadow:0 20px 44px rgba(11,34,80,.16);border-color:#cfe0fb}
+  .course .thumb{position:relative;aspect-ratio:16/10;background:#dbe8ff;overflow:hidden}
+  .course .thumb img{width:100%;height:100%;object-fit:cover;transition:.4s}
+  .course:hover .thumb img{transform:scale(1.06)}
+  .course .cat-pill{position:absolute;top:10px;inset-inline-start:10px;background:rgba(7,35,92,.85);color:#fff;
+    font-size:11px;font-weight:700;padding:4px 11px;border-radius:20px;backdrop-filter:blur(4px)}
+  .course .in{padding:14px;display:flex;flex-direction:column;gap:10px;flex:1}
+  .course h3{font-size:15px;font-weight:800;line-height:1.45;
+    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:44px}
+  .course .meta{display:flex;align-items:center;justify-content:space-between;margin-top:auto}
+  .course .rate{font-size:13px;color:#8a6d2a;display:flex;align-items:center;gap:4px}
+  .course .rate span{color:var(--star)}
+  .course .price{font-size:17px;font-weight:900;color:var(--blue)}
+  .course .price small{font-size:11px;color:#9fb0d0;font-weight:700}
+  .course .price.na{font-size:13px;color:var(--muted)}
+  .course .go{display:block;text-align:center;background:#eef3fd;color:var(--blue);font-weight:800;font-size:13.5px;
+    padding:11px;border-radius:11px;transition:.16s}
+  .course:hover .go{background:var(--blue);color:#fff}
+
+  /* ---------- CTA BAND ---------- */
+  .band{background:linear-gradient(135deg,var(--blue),var(--blue3));color:#fff;border-radius:24px;
+    padding:40px;text-align:center;margin:10px auto;display:flex;flex-direction:column;align-items:center;gap:14px}
+  .band h2{font-size:26px;font-weight:900} .band p{color:#dbe8ff;max-width:560px}
+
+  /* ---------- FOOTER ---------- */
+  .foot{background:var(--navy);color:#c7d6f0;padding:34px 0;margin-top:40px;font-size:14px}
+  .foot .row{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+  .foot a{color:#c7d6f0}.foot a:hover{color:#fff}
+
+  /* ---------- MAJED LAUNCHER (pop-up) ---------- */
+  .launcher{position:fixed;right:22px;bottom:22px;z-index:60;display:flex;align-items:flex-end;gap:10px;flex-direction:row-reverse}
+  .fab{width:66px;height:66px;border-radius:50%;border:0;cursor:pointer;background:#fff;padding:0;overflow:visible;
+    box-shadow:0 14px 34px rgba(11,34,80,.32);position:relative;animation:bob 3s ease-in-out infinite}
+  .fab img{width:66px;height:66px;border-radius:50%;object-fit:cover}
+  .fab .on{position:absolute;bottom:4px;inset-inline-start:4px;width:15px;height:15px;border-radius:50%;
+    background:#22c55e;border:3px solid #fff}
+  .fab .ring{position:absolute;inset:-5px;border-radius:50%;border:3px solid var(--blue2);opacity:.6;
+    animation:ring 2s ease-out infinite}
+  @keyframes ring{0%{transform:scale(1);opacity:.6}100%{transform:scale(1.35);opacity:0}}
+  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+  .teaser{max-width:230px;background:#fff;border-radius:16px 16px 4px 16px;padding:12px 14px;box-shadow:var(--sh);
+    font-size:13.5px;font-weight:600;color:var(--ink);position:relative;transform-origin:bottom right;
+    display:none}
+  .teaser.show{display:block;animation:pop .35s both}
+  .teaser b{color:var(--blue)} .teaser .x{position:absolute;top:6px;inset-inline-end:8px;color:#b7c2d8;cursor:pointer;font-size:15px;line-height:1}
+  @keyframes pop{0%{opacity:0;transform:scale(.7) translateY(8px)}100%{opacity:1;transform:none}}
+  .launcher.hide{display:none}
+
+  /* ---------- CHAT WIDGET (opens like eyouth) ---------- */
+  .widget{position:fixed;right:22px;bottom:22px;z-index:70;width:390px;height:min(650px,86vh);
+    background:#fff;border-radius:20px;overflow:hidden;box-shadow:var(--sh);display:none;flex-direction:column;
+    transform-origin:bottom right}
+  .widget.open{display:flex;animation:rise .34s cubic-bezier(.2,.8,.2,1) both}
+  @keyframes rise{0%{opacity:0;transform:translateY(26px) scale(.94)}100%{opacity:1;transform:none}}
+  .wh{display:flex;align-items:center;gap:11px;padding:13px 15px;color:#fff;background:linear-gradient(135deg,var(--blue),var(--blue3))}
+  .wh .av{width:44px;height:44px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px rgba(255,255,255,.5)}
+  .wh .who{flex:1;line-height:1.25;min-width:0} .wh .who b{font-size:15.5px;font-weight:800}
+  .wh .st{display:flex;align-items:center;gap:6px;font-size:12px;opacity:.95}
+  .wh .dot{width:8px;height:8px;border-radius:50%;background:#4ade80}
+  .wh .x{width:30px;height:30px;border:0;border-radius:9px;cursor:pointer;background:rgba(255,255,255,.18);
+    color:#fff;font-size:20px;display:grid;place-items:center;line-height:1}
+  .wh .x:hover{background:rgba(255,255,255,.3)}
+  .wb{flex:1;overflow-y:auto;padding:16px 13px;display:flex;flex-direction:column;gap:12px;background:#f6f8fd}
+  .rw{display:flex;gap:8px;align-items:flex-end}
+  .rw.me{align-self:flex-end;max-width:88%}.rw.bot{max-width:92%}
+  .mav{width:30px;height:30px;border-radius:50%;object-fit:cover;flex:0 0 auto;box-shadow:var(--sh-sm)}
+  .bub{padding:10px 14px;border-radius:16px;font-size:14px;line-height:1.7;white-space:pre-wrap;word-break:break-word}
+  .rw.bot .bub{background:#fff;border:1px solid var(--line);border-bottom-right-radius:5px;box-shadow:var(--sh-sm)}
+  .rw.me .bub{background:linear-gradient(135deg,var(--blue),var(--blue3));color:#fff;border-bottom-left-radius:5px;font-weight:600}
+  .cards{display:flex;flex-direction:column;gap:10px;margin-top:4px}
+  .cc{display:flex;align-items:center;gap:11px;background:#fff;border:1px solid var(--line);border-radius:14px;
+    padding:10px;box-shadow:var(--sh-sm);transition:.16s;opacity:0;transform:translateY(10px);animation:rev .45s forwards}
+  @keyframes rev{to{opacity:1;transform:none}}
+  .cc:hover{transform:translateY(-3px);box-shadow:0 12px 26px rgba(11,34,80,.14);border-color:#cddcf7}
+  .cc .cimg{width:66px;height:66px;border-radius:11px;object-fit:cover;background:#dce7fb;flex:0 0 auto}
+  .cc .mid{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+  .cc .ct{font-size:13.5px;font-weight:800;line-height:1.45;
+    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .cc .inst{font-size:11.5px;color:var(--muted)}
+  .cc .rt{font-size:11.5px;color:#8a6d2a;display:flex;align-items:center;gap:3px}.cc .rt span{color:var(--star);font-size:13px}
+  .cc .pr{font-size:15px;font-weight:900;color:var(--blue);white-space:nowrap;text-align:center;display:flex;flex-direction:column;align-items:center}
+  .cc .pr small{font-size:9.5px;color:#9fb0d0}.cc .pr.na{font-size:12px;color:var(--muted)}
+  .typing{display:inline-flex;gap:4px;padding:12px 14px;background:#fff;border:1px solid var(--line);border-radius:16px;border-bottom-right-radius:5px}
+  .typing i{width:7px;height:7px;border-radius:50%;background:#9fb2d6;animation:b 1s infinite}
+  .typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+  @keyframes b{0%,60%,100%{transform:translateY(0);opacity:.4}30%{transform:translateY(-5px);opacity:1}}
+  .chips{display:flex;gap:8px;padding:10px 13px 4px;flex-wrap:wrap;background:#f6f8fd}
+  .chip{cursor:pointer;font-size:12.5px;font-weight:700;color:var(--blue);border:1px solid #cfe0fb;background:#eaf2ff;padding:7px 13px;border-radius:30px;transition:.15s}
+  .chip:hover{background:var(--blue);color:#fff;border-color:var(--blue)}
+  .wc{display:flex;gap:8px;padding:11px 12px;border-top:1px solid var(--line);background:#fff}
+  .wc input{flex:1;border:1px solid var(--line);background:#f1f5fb;border-radius:24px;padding:11px 16px;font-size:14px;font-family:inherit;color:var(--ink);outline:none}
+  .wc input:focus{border-color:var(--blue3);background:#fff}
+  .wc button{width:44px;height:44px;flex:0 0 auto;border:0;border-radius:50%;cursor:pointer;background:linear-gradient(135deg,var(--blue),var(--blue3));color:#fff;display:grid;place-items:center;box-shadow:0 6px 16px rgba(14,87,194,.4)}
+  .wc button:disabled{opacity:.5}
+  .err{font-size:12px;color:#dc2626;text-align:center;padding:0 14px 6px;background:#f6f8fd}
+  @media(max-width:560px){.widget{inset:0;width:100%;height:100dvh;border-radius:0}}
+</style>
+</head>
+<body>
+  <!-- ===================== FAKE ENGOSOFT SITE ===================== -->
+  <nav class="nav"><div class="wrap row">
+    <img class="logo" src="/img/logo" alt="انجوسوفت" onerror="this.style.display='none'">
+    <span class="brand">معهد انجوسوفت</span>
+    <div class="menu"><a>الرئيسية</a><a href="#courses">الكورسات</a><a>المسارات</a><a>عن المعهد</a><a>تواصل</a></div>
+    <span class="sp"></span>
+    <a class="login">تسجيل الدخول</a>
+  </div></nav>
+
+  <header class="hero"><div class="wrap"><span class="blob b1"></span><div class="row">
+    <div>
+      <h1>طوّر مهاراتك الهندسية مع <span>معهد انجوسوفت</span></h1>
+      <p>أكثر من ٧٠ كورس تدريبي معتمد في التصميم الداخلي، الميكانيكا، الإدارة، الكهرباء، المدني والـ BIM — بشهادات معتمدة ومدرّبين خبراء.</p>
+      <div class="cta">
+        <a class="btn btn-w" href="#courses">تصفّح الكورسات</a>
+        <button class="btn btn-g" data-open-chat>💬 اسأل ماجد يرشّحلك</button>
+      </div>
+      <div class="stats">
+        <div><b>+70</b><span>كورس معتمد</span></div>
+        <div><b>6</b><span>تخصصات هندسية</span></div>
+        <div><b>+15k</b><span>متدرّب</span></div>
+      </div>
+    </div>
+    <div class="hero-card">
+      <div class="mini"><img src="/static/majed-avatar.png" alt="ماجد"><div><b>ماجد</b><span>مستشارك التعليمي الذكي</span></div></div>
+      <div class="q">«عايز أتعلم تصميم تكييف HVAC، أنهي كورس يناسبني؟»</div>
+      <button class="open" data-open-chat>ابدأ المحادثة مع ماجد ←</button>
+    </div>
+  </div></div></header>
+
+  <section class="sec"><div class="wrap">
+    <h2>تخصصاتنا</h2><p class="sub">اختر مجالك وماجد يرشّحلك الكورس المناسب</p>
+    <div class="cats" id="cats"></div>
+  </div></section>
+
+  <section class="sec" id="courses" style="padding-top:0"><div class="wrap">
+    <h2>الكورسات الأكثر طلبًا</h2><p class="sub">أسعار ومحتوى حقيقي من منصة انجوسوفت</p>
+    <div class="grid" id="grid"></div>
+  </div></section>
+
+  <section class="sec"><div class="wrap"><div class="band">
+    <h2>مش عارف تبدأ منين؟ 🤔</h2>
+    <p>ماجد مستشارك الذكي — قوله هدفك وهو يرشّحلك الكورس المناسب في ثواني ويوصّلك لصفحته.</p>
+    <button class="btn btn-w" data-open-chat>💬 اسأل ماجد دلوقتي</button>
+  </div></div></section>
+
+  <footer class="foot"><div class="wrap row">
+    <span>© معهد انجوسوفت — التدريب الهندسي المعتمد</span>
+    <span>مدعوم بـ <b style="color:#fff">ماجد AI</b></span>
+  </div></footer>
+
+  <!-- ===================== MAJED LAUNCHER (pop-up) ===================== -->
+  <div class="launcher" id="launcher">
+    <button class="fab" id="fab" aria-label="افتح محادثة ماجد">
+      <span class="ring"></span><img src="/static/majed-avatar.png" alt="ماجد"><span class="on"></span>
+    </button>
+    <div class="teaser" id="teaser"><span class="x" id="teaserX">×</span>
+      أهلاً! أنا <b>ماجد</b> 👋 محتاج مساعدة تختار الكورس المناسب؟</div>
+  </div>
+
+  <!-- ===================== CHAT WIDGET ===================== -->
+  <section class="widget" id="widget">
+    <header class="wh">
+      <img class="av" src="/static/majed-avatar.png" alt="ماجد">
+      <div class="who"><b>ماجد</b><div class="st"><span class="dot"></span> متصل الآن — مستشار انجوسوفت</div></div>
+      <button class="x" id="close" title="إغلاق" aria-label="إغلاق">×</button>
+    </header>
+    <div class="wb" id="msgs"></div>
+    <div class="chips" id="chips">
+      <span class="chip">تصميم داخلي 3D</span><span class="chip">شهادة PMP</span>
+      <span class="chip">تصميم تكييف HVAC</span><span class="chip">ريفيت و BIM</span>
+      <span class="chip">تحليل إنشائي ETABS</span>
+    </div>
+    <div class="err" id="err"></div>
+    <form class="wc" id="composer" autocomplete="off">
+      <input id="inp" placeholder="قولّي هدفك وأنا أوصّلك ليه…" aria-label="رسالتك لماجد">
+      <button type="submit" aria-label="إرسال"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4 20-7z"/></svg></button>
+    </form>
+  </section>
+
+<script>
+const API=location.origin, $=id=>document.getElementById(id);
+const AVA="/static/majed-avatar.png";
+const SID="s_"+(localStorage.getItem("majed_sid")||Date.now().toString(36));
+localStorage.setItem("majed_sid",SID.slice(2));
+let TOKEN=null,busy=false,greeted=false;
+
+function el(h){const d=document.createElement("div");d.innerHTML=h.trim();return d.firstElementChild;}
+const priceBig=p=>p?('<div class="price">'+p.replace(/\s*ج\.م/,'')+'<small> ج.م</small></div>'):'<div class="price na">عرض التفاصيل</div>';
+
+/* ---- site course grid + categories ---- */
+async function loadSite(){
+  try{
+    const j=await (await fetch(API+"/api/v1/courses")).json();
+    const cats=$("cats");
+    (j.categories||[]).forEach(c=>cats.appendChild(el('<div class="cat" data-cat="'+c+'"><i></i>'+c+'</div>')));
+    const grid=$("grid");
+    (j.data||[]).slice(0,9).forEach(c=>{
+      const rate=c.rating?'<div class="rate">'+c.rating+' <span>★</span></div>':'<span></span>';
+      const price=c.price_display?'<div class="price">'+c.price_display.replace(/\s*ج\.م/,'')+'<small> ج.م</small></div>':'<div class="price na">عرض السعر</div>';
+      grid.appendChild(el(
+        '<a class="course" href="'+(c.url||'#')+'" target="_blank" rel="noopener">'
+        +'<div class="thumb"><span class="cat-pill">'+(c.category||'')+'</span>'
+          +'<img src="'+(c.thumbnail_url||'')+'" alt="" loading="lazy" onerror="this.style.background=\'linear-gradient(135deg,#0e57c2,#2a74f0)\';this.removeAttribute(\'src\')"></div>'
+        +'<div class="in"><h3>'+(c.title||'')+'</h3>'
+          +'<div class="meta">'+rate+price+'</div>'
+          +'<span class="go">شوف الكورس ←</span></div></a>'));
+    });
+    cats.addEventListener("click",e=>{const t=e.target.closest(".cat");if(t){openChat();send("عايز كورسات "+t.dataset.cat);}});
+  }catch(e){}
+}
+
+/* ---- launcher / open-close ---- */
+function openChat(){
+  $("widget").classList.add("open");$("launcher").classList.add("hide");$("teaser").classList.remove("show");
+  if(!greeted){greeted=true;
+    botRow().appendChild(el('<div class="bub">أهلاً بيك 👋 أنا ماجد، مستشارك في معهد انجوسوفت. قولّي بتدوّر على إيه وهرشّحلك أنسب كورس وأوصّلك لصفحته 👇</div>'));
+  }
+  setTimeout(()=>$("inp").focus(),200);
+}
+function closeChat(){$("widget").classList.remove("open");$("launcher").classList.remove("hide");}
+$("fab").addEventListener("click",openChat);
+$("close").addEventListener("click",closeChat);
+$("teaserX").addEventListener("click",e=>{e.stopPropagation();$("teaser").classList.remove("show");});
+document.querySelectorAll("[data-open-chat]").forEach(b=>b.addEventListener("click",openChat));
+setTimeout(()=>{if(!$("widget").classList.contains("open"))$("teaser").classList.add("show");},2800);
+
+/* ---- chat ---- */
+const msgs=()=>$("msgs");
+function botRow(){const r=el('<div class="rw bot"><img class="mav" src="'+AVA+'"><div class="col" style="min-width:0"></div></div>');msgs().appendChild(r);msgs().scrollTop=msgs().scrollHeight;return r.querySelector(".col");}
+function typing(){const r=el('<div class="rw bot"><img class="mav" src="'+AVA+'"><div class="typing"><i></i><i></i><i></i></div></div>');msgs().appendChild(r);msgs().scrollTop=msgs().scrollHeight;return r;}
+function cardHtml(c,i){
+  const link=c.checkout_url||c.url||"#";
+  const img=c.thumbnail_url?'<img class="cimg" src="'+c.thumbnail_url+'" alt="" loading="lazy" onerror="this.style.background=\'linear-gradient(135deg,#0e57c2,#2a74f0)\';this.removeAttribute(\'src\')">':'<div class="cimg"></div>';
+  const pr=c.price_display?'<div class="pr">'+c.price_display.replace(/\s*ج\.م/,'')+'<small>ج.م</small></div>':'<div class="pr na">التفاصيل ←</div>';
+  const rt=c.rating?'<div class="rt">'+c.rating+' <span>★</span></div>':'';
+  const sub=c.category?'<div class="inst">'+c.category+'</div>':'';
+  return '<a class="cc" style="animation-delay:'+(i*80)+'ms" href="'+link+'" target="_blank" rel="noopener">'+img+'<div class="mid"><div class="ct">'+(c.title||'')+'</div>'+sub+rt+'</div>'+pr+'</a>';
+}
+async function ensureToken(){if(TOKEN)return TOKEN;const r=await fetch(API+"/api/v1/user/guest-session/create/",{method:"POST"});TOKEN=(await r.json()).data.guest_token;return TOKEN;}
+async function send(text){
+  if(busy||!text.trim())return;busy=true;$("err").textContent="";$("composer").querySelector("button").disabled=true;
+  const ch=$("chips");if(ch)ch.style.display="none";
+  msgs().appendChild(el('<div class="rw me"><div class="bub">'+text.replace(/</g,"&lt;")+'</div></div>'));msgs().scrollTop=msgs().scrollHeight;
+  const t=typing();let col=null,bub=null;
+  try{
+    const tok=await ensureToken();
+    const res=await fetch(API+"/api/v1/ai-chat/chat/",{method:"POST",headers:{"Content-Type":"application/json","X-Guest-Token":tok},body:JSON.stringify({message:text,fahem_session_id:SID,language:"auto"})});
+    if(!res.ok)throw new Error("HTTP "+res.status);
+    const rd=res.body.getReader(),dec=new TextDecoder();let buf="";
+    while(true){const {value,done}=await rd.read();if(done)break;buf+=dec.decode(value,{stream:true});let i;
+      while((i=buf.indexOf("\n\n"))>=0){const raw=buf.slice(0,i);buf=buf.slice(i+2);if(!raw.startsWith("data:"))continue;
+        const ev=JSON.parse(raw.slice(5).trim());
+        if(ev.type==="token"){if(t.parentNode)t.remove();if(!col)col=botRow();if(!bub){bub=el('<div class="bub"></div>');col.appendChild(bub);}bub.textContent+=ev.content;msgs().scrollTop=msgs().scrollHeight;}
+        else if(ev.type==="cards"){if(!col)col=botRow();const g=el('<div class="cards"></div>');(ev.course_cards||[]).forEach((c,i)=>g.appendChild(el(cardHtml(c,i))));col.appendChild(g);msgs().scrollTop=msgs().scrollHeight;}
+        else if(ev.type==="error"){$("err").textContent="⚠ "+ev.message;}
+      }}
+  }catch(e){$("err").textContent="⚠ مشكلة في الاتصال: "+e.message;}
+  finally{if(t.parentNode)t.remove();busy=false;$("composer").querySelector("button").disabled=false;$("inp").focus();}
+}
+$("composer").addEventListener("submit",e=>{e.preventDefault();const v=$("inp").value;$("inp").value="";send(v);});
+$("chips").addEventListener("click",e=>{if(e.target.classList.contains("chip"))send(e.target.textContent);});
+$("teaser").addEventListener("click",openChat);
+
+loadSite();
+</script>
+</body>
+</html>
